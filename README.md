@@ -19,3 +19,11 @@ projects, tasks and tean members efficiently.
 ## VERSION CONTROL 
 -- GIT
 -- GITHUB 
+
+## Project Structure 
+-- frontend: User interface
+-- backend: Server-side application
+-- docs: project documentation
+
+## Project Status
+Initial setup completed.
