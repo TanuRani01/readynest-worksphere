@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+#Java build files
+target/
+.class 
+
+# VS Code settings 
+.vscode/
+
+#System files 
+.DS_Store 
+Thumbs.db
