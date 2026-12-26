@@ -1,4 +1,6 @@
+```mermaid
 erDiagram
+
     ROLES ||--o{ USERS : has
     TEAMS ||--o{ USERS : includes
     TEAMS ||--o{ PROJECTS : works_on
@@ -32,3 +34,4 @@ erDiagram
         int project_id FK
         int user_id FK
     }
+```
