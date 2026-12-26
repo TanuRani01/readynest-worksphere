@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WorkSphere</title>
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>WorkSphere.</h2>
+
+        <a href="#">Dashboard</a>
+        <a href="#">Projects</a>
+        <a href="#">My Tasks</a>
+        <a href="#">Team</a>
+
+        <p>Admin User</p>
+
+    </div>
+
+
+
+    <div class="main">
+
+        <div class="header">
+            <h2>Dashboard</h2>
+            <button onclick="addTask()">+ New Task</button>
+        </div>
+
+
+        <!-- Welcome section -->
+        <div class="welcome">
+            <h1>Good morning, Admin.</h1>
+            <p>Here's what's happening with your projects today.</p>
+        </div>
+
+
+        <!-- Dashboard cards -->
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Projects</p>
+                <h2>3</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">4</h2>
+            </div>
+
+            <div class="card">
+                <p>Completed Tasks</p>
+                <h2 id="completedTasks">1</h2>
+            </div>
+
+            <div class="card">
+                <p>Team Members</p>
+                <h2>4</h2>
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>Recent Projects</h2>
+
+            <div class="project">
+                <h3>Website Development</h3>
+                <p>Building the WorkSphere website</p>
+            </div>
+
+            <div class="project">
+                <h3>Database Design</h3>
+                <p>Creating the project database</p>
+            </div>
+
+            <div class="project">
+                <h3>Team Management</h3>
+                <p>Managing team members</p>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>My Tasks</h2>
+
+            <div id="taskList">
+
+                <p>
+                    <input type="checkbox" onchange="updateTasks()">
+                    Create homepage design
+                </p>
+
+                <p>
+                    <input type="checkbox" onchange="updateTasks()">
+                    Design dashboard
+                </p>
+
+                <p>
+                    <input type="checkbox" onchange="updateTasks()">
+                    Prepare database
+                </p>
+
+                <p>
+                    <input type="checkbox" onchange="updateTasks()">
+                    Plan team responsibilities
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
