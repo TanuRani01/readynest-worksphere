@@ -1,57 +1,24 @@
-// Function to add a new task
+// Add a new task
 function addTask() {
+    const task = prompt("Enter your new task:");
 
-    // Ask user for task name
-    let task = prompt("Enter your new task:");
-
-    // Check if task is entered
-    if (task != null && task.trim() != "") {
-
-        // Find task list
-        let taskList = document.getElementById("taskList");
-
-        // Create new paragraph
-        let newTask = document.createElement("p");
-
-        // Add checkbox and task name
-        newTask.innerHTML =
-            '<input type="checkbox" onchange="updateTasks()"> ' +
-            task;
-
-        // Add task to website
-        taskList.appendChild(newTask);
-
-        // Update task count
-        updateTasks();
+    if (task === null || task.trim() === "") {
+        return;
     }
+
+    const newTask = document.createElement("p");
+    newTask.innerHTML = '<input type="checkbox" onchange="updateTasks()"> ';
+    newTask.append(task.trim());
+
+    document.getElementById("taskList").appendChild(newTask);
+    updateTasks();
 }
 
-
-// Function to update task numbers
+// Update the task numbers
 function updateTasks() {
+    const boxes = document.querySelectorAll("#taskList input[type='checkbox']");
+    const completed = document.querySelectorAll("#taskList input:checked");
 
-    // Get all checkboxes
-    let checkboxes = document.querySelectorAll(
-        "#taskList input[type='checkbox']"
-    );
-
-    // Count total tasks
-    let total = checkboxes.length;
-
-    // Count completed tasks
-    let completed = 0;
-
-    checkboxes.forEach(function(box) {
-
-        if (box.checked) {
-            completed++;
-        }
-
-    });
-
-    // Display updated numbers
-    document.getElementById("totalTasks").innerText = total;
-
-    document.getElementById("completedTasks").innerText = completed;
+    document.getElementById("totalTasks").innerText = boxes.length;
+    document.getElementById("completedTasks").innerText = completed.length;
 }
-
