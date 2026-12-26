@@ -1,61 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - WorkSphere</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #f5f6f8; color: #222;
-           min-height: 100vh; display: flex; }
-    .brand { flex: 1; background: #1f2233; color: #fff; padding: 48px;
-             display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    form { width: 100%; max-width: 360px; }
-    h2 { margin-bottom: 24px; }
-    label { display: block; margin-bottom: 6px; font-size: 14px; }
-    input, select, button { width: 100%; padding: 12px; margin-bottom: 16px;
-             border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
-    button { background: #1f2233; color: #fff; border: none; cursor: pointer; }
-    @media (max-width: 700px) {
-      body { flex-direction: column; }
-      .brand { flex: none; padding: 32px 24px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - WorkSphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Manrope, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; color: #12312d;
+  background: radial-gradient(circle at 15% 20%, #1f8a77 0, transparent 40%), radial-gradient(circle at 85% 80%, #ff8066 0, transparent 30%), #0d3b36; }
+.brand { text-align: center; color: #fff; margin-bottom: 24px; }
+h1 { font-size: 40px; font-weight: 800; }
+.board { display: none; }
+main { width: 100%; max-width: 400px; background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+h2 { font-size: 26px; }
+form > p { color: #5d7571; margin-bottom: 24px; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+input, select { width: 100%; padding: 13px 16px; margin-bottom: 16px; border: 2px solid transparent; border-radius: 30px; background: #eef5f3; font: inherit; color: inherit; }
+input:focus, select:focus { outline: none; border-color: #1f8a77; background: #fff; }
+.show { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: -6px 0 16px; }
+.show input { width: auto; margin: 0; }
+button { width: 100%; padding: 14px; border: 0; border-radius: 30px; background: #ff8066; color: #2b0d07; font: inherit; font-weight: 800; cursor: pointer; }
+button:hover { background: #ff9a85; }
+button:focus-visible { outline: 3px solid #0d3b36; }
+</style>
 </head>
 <body>
-  <section class="brand">
-    <h1>WorkSphere.</h1>
-    <p>Manage your projects, tasks and team in one place.</p>
-  </section>
-
-  <main>
-    <form id="loginForm">
-      <h2>Log in</h2>
-
-      <label for="email">Email</label>
-      <input type="email" id="email" required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" minlength="6" required>
-
-      <label for="role">Role</label>
-      <select id="role">
-        <option>Admin</option>
-        <option>Manager</option>
-        <option>Employee</option>
-      </select>
-
-      <button type="submit">Log in</button>
-    </form>
-  </main>
-
-  <script>
-    // Demo only: no real password check until the backend is ready
-    document.getElementById("loginForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      window.location.href = "index.html";
-    });
-  </script>
+<section class="brand">
+  <h1>WorkSphere.</h1>
+  <p>Manage your projects, tasks and team in one place.</p>
+  <div class="board" aria-hidden="true">
+    <div>To Do<span>Write API docs</span></div>
+    <div>In Progress<span>Design dashboard</span></div>
+    <div>Done<span>GitHub setup</span></div>
+  </div>
+</section>
+<main>
+  <form id="loginForm">
+    <h2>Welcome back</h2>
+    <p>Log in to see your tasks.</p>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="you@example.com" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="At least 6 characters" minlength="6" required>
+    <label class="show"><input type="checkbox" id="showPassword"> Show password</label>
+    <label for="role">Role</label>
+    <select id="role">
+      <option>Admin</option>
+      <option>Manager</option>
+      <option>Employee</option>
+    </select>
+    <button type="submit">Log in</button>
+  </form>
+</main>
+<script>
+document.getElementById("showPassword").addEventListener("change", function () {
+  document.getElementById("password").type = this.checked ? "text" : "password";
+});
+// Demo only: no real password check until the backend is connected
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  window.location.href = "index.html";
+});
+</script>
 </body>
 </html>
